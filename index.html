@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Deadline không cắn đâu</title>
-<meta name="description" content="Cách đặt deadline mới cho sprint tới, kể trong 11 slide.">
+<meta name="description" content="Quy trình chung, bốn cổng và cách đặt deadline mới cho sprint tới, kể trong 13 slide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,6 +38,18 @@ ul{list-style:none;padding:0}
 #dots i.d{background:var(--grn)}#dots i.l{background:var(--red)}
 .key{display:flex;gap:16px;align-items:baseline;font-size:30px;line-height:1.35}
 .key b{font-family:var(--disp);font-size:92px;line-height:1;min-width:158px}
+/* quy trình, cổng */
+.flow{position:absolute;left:100px;width:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
+.flow .card{position:relative;height:266px;padding:24px 26px;border-radius:22px}
+.flow h3,.gate h3{font-family:var(--disp);font-weight:800;font-size:40px;line-height:1.08;margin-bottom:10px;text-wrap:balance}
+.flow p{font-size:26px;line-height:1.36}
+.flow .card+.card::before{content:"→";position:absolute;left:-43px;top:98px;font:700 36px/1 var(--body);color:#fff}
+.flow em{position:absolute;right:22px;bottom:-24px;font:800 30px/1 var(--disp);background:var(--yel);color:var(--ink);border-radius:99px;padding:12px 22px 9px}
+.gates{position:absolute;left:100px;top:252px;width:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.gate{height:420px;padding:26px 28px}
+.gate b{display:inline-block;font:800 32px/1 var(--disp);background:var(--yel);border-radius:99px;padding:12px 22px 9px;margin-bottom:20px}
+.gate h3{font-size:40px}
+.gate p{font-size:27px;line-height:1.4}
 /* 3 */
 .tag{position:absolute;font-size:30px;font-weight:600;line-height:1.25;text-align:center;width:250px;margin-left:-125px}
 /* 7 */
@@ -91,7 +103,39 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <p class="src">Số liệu ngày 29/12/2026</p>
 </section>
 
-<section class="s" data-bg="#22c08a" aria-label="Slide 3">
+<section class="s" data-bg="#1b1f3b" style="--fg:#fff" aria-label="Slide 3">
+ <h2 style="width:1400px">Từ yêu cầu đến tay người dùng</h2>
+ <div class="flow" style="top:226px">
+  <div class="card"><h3>Nhận yêu cầu</h3><p>Gửi ticket, mỗi ticket một vấn đề. PO giao BA phụ trách.</p></div>
+  <div class="card"><h3>Xác nhận vấn đề</h3><p>BA ghi rõ ai đang vướng, vướng gì, bằng chứng đâu.</p><em>Cổng 1</em></div>
+  <div class="card"><h3>Cho người dùng thử</h3><p>Làm wireframe, bản mẫu rồi mời người dùng cuối làm thử.</p><em>Cổng 2</em></div>
+ </div>
+ <div class="flow" style="top:554px">
+  <div class="card"><h3>Làm hồ sơ, họp sprint</h3><p>Hồ sơ được duyệt rồi mới mang vào họp.</p><em>Cổng 3</em></div>
+  <div class="card"><h3>Dev làm, QA test</h3><p>Làm theo hồ sơ đã duyệt, test trên UAT.</p></div>
+  <div class="card"><h3>Nghiệm thu, phát hành</h3><p>Người yêu cầu nghiệm thu đạt thì phát hành.</p></div>
+  <div class="card"><h3>Đo lại</h3><p>Sau 2–4 tuần, xem số liệu và hỏi lại người dùng.</p><em>Cổng 4</em></div>
+ </div>
+ <img class="st" src="stickers/he-he.webp" alt="Techie cười hẹ hẹ" style="left:1200px;top:205px;width:320px">
+</section>
+
+<section class="s" data-bg="#3d6bff" style="--fg:#fff" aria-label="Slide 4">
+ <h2>Bốn cổng, bốn câu hỏi</h2>
+ <p style="margin-top:12px">BA chuẩn bị hồ sơ, PO chốt ở cả bốn cổng.</p>
+ <div class="gates">
+  <div class="card gate"><b>Cổng 1</b><h3>Vấn đề có thật không?</h3><p>Biết rõ ai đang vướng và muốn đạt được gì. Có đủ bằng chứng.</p></div>
+  <div class="card gate"><b>Cổng 2</b><h3>Giải pháp có ổn không?</h3><p>Người dùng cuối đã làm thử. Kỹ thuật nói làm được, QA nói test được.</p></div>
+  <div class="card gate"><b>Cổng 3</b><h3>Dev bắt đầu được chưa?</h3><p>Đủ 8 tiêu chí, trong đó có yêu cầu, thiết kế, kỹ thuật, test và ước lượng.</p></div>
+  <div class="card gate"><b>Cổng 4</b><h3>Người dùng hết vướng chưa?</h3><p>Số liệu đạt mục tiêu, đã hỏi lại 2–3 người. Chỉ xét nhu cầu người dùng từ mức High.</p></div>
+ </div>
+ <div style="position:absolute;left:100px;top:706px;width:1330px">
+  <p style="font-size:32px"><b>Yêu cầu gấp</b> vẫn phải đủ điều kiện ở Cổng 2 và Cổng 3. Riêng sự cố chặn người dùng thì xử lý ngay.</p>
+  <p style="font-size:32px;margin-top:8px"><b>Thay đổi nhỏ</b> đủ điều kiện đi luồng rút gọn thì PO xét Cổng 1 và Cổng 2 một lần.</p>
+ </div>
+ <img class="st" src="stickers/doi.webp" alt="Techie khoanh tay dỗi: Hứ" style="left:1240px;top:22px;width:250px">
+</section>
+
+<section class="s" data-bg="#22c08a" aria-label="Slide 5">
  <h2>Một US đi qua hai chặng</h2>
  <p style="margin-top:14px">Mỗi chặng có một deadline.</p>
  <svg style="position:absolute;left:0;top:0" width="1600" height="900" aria-hidden="true">
@@ -109,7 +153,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/so-mot.webp" alt="Techie giơ ngón cái: Oke bạn là nhất" style="left:1230px;top:120px;width:320px">
 </section>
 
-<section class="s" data-bg="#ff9ec7" aria-label="Slide 4">
+<section class="s" data-bg="#ff9ec7" aria-label="Slide 6">
  <h2 style="width:900px">Chặng 1: BA và Design chạy trước</h2>
  <div style="width:850px;margin-top:48px" class="l4">
   <p>Bạn ước lượng, PO đặt deadline.</p>
@@ -119,7 +163,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/quyet-tam.webp" alt="Techie chào: Yes sir" style="left:1010px;top:210px;width:510px">
 </section>
 
-<section class="s" data-bg="#3d6bff" style="--fg:#fff" aria-label="Slide 5">
+<section class="s" data-bg="#3d6bff" style="--fg:#fff" aria-label="Slide 7">
  <h2>Ai duyệt?</h2>
  <div style="display:grid;gap:26px;width:860px;margin-top:52px">
   <div class="card"><p>Có người yêu cầu</p><p style="font:800 62px/1.1 var(--disp)">Người yêu cầu duyệt</p></div>
@@ -129,7 +173,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/suy-nghi.webp" alt="Techie suy nghĩ: Hmmm" style="left:1040px;top:190px;width:480px">
 </section>
 
-<section class="s" data-bg="#fff3cf" aria-label="Slide 6">
+<section class="s" data-bg="#fff3cf" aria-label="Slide 8">
  <h2 style="width:1300px">Sprint planning: hỏi hết ở đây</h2>
  <div style="width:780px;margin-top:64px;display:grid;gap:44px" class="lg">
   <p>BA và Dev rà từng task. Chỗ nào chưa rõ, <b>Dev hỏi luôn.</b></p>
@@ -139,7 +183,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/kho-hieu.webp" alt="Techie xòe tay khó hiểu" style="left:930px;top:260px;width:600px">
 </section>
 
-<section class="s" data-bg="#1b1f3b" style="--fg:#fff" aria-label="Slide 7">
+<section class="s" data-bg="#1b1f3b" style="--fg:#fff" aria-label="Slide 9">
  <h2 style="font-size:76px">Chặng 2: deadline của US tính thế nào?</h2>
  <div class="gantt">
   <div class="days"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
@@ -158,7 +202,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/tu-tin.webp" alt="Techie tự tin: Trust me bro" style="left:1160px;top:260px;width:390px">
 </section>
 
-<section class="s" data-bg="#ff5a4f" aria-label="Slide 8">
+<section class="s" data-bg="#ff5a4f" aria-label="Slide 10">
  <h2>Boss xuất hiện: việc gấp!</h2>
  <div style="width:980px;margin-top:34px;display:grid;gap:20px">
   <p style="font-size:32px"><b>Sự cố chặn người dùng</b> thì cứu trước, giải trình sau.</p>
@@ -171,7 +215,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/hoa-dien.webp" alt="Techie bốc hỏa" style="left:1100px;top:170px;width:440px">
 </section>
 
-<section class="s" data-bg="#3d6bff" style="--fg:#fff" aria-label="Slide 9">
+<section class="s" data-bg="#3d6bff" style="--fg:#fff" aria-label="Slide 11">
  <h2>Phần của bạn</h2>
  <div class="cast">
   <div class="card"><img class="st sm" src="stickers/meu-mao.webp" alt="Techie năn nỉ" style=""><h3>BA</h3><p>Hẹn lịch duyệt sớm. Rà task với Dev.</p></div>
@@ -182,7 +226,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  </div>
 </section>
 
-<section class="s" data-bg="#22c08a" aria-label="Slide 10" id="quiz">
+<section class="s" data-bg="#22c08a" aria-label="Slide 12" id="quiz">
  <h2 style="margin-bottom:38px">Đố vui</h2>
  <div class="card q"><p>BA gửi hồ sơ đúng hạn, người duyệt đi công tác. Có trễ không?</p><button data-a="Có, nếu đến hạn vẫn chưa được duyệt.">Lật đáp án</button></div>
  <div class="card q"><p>Một task Highest rơi vào giữa sprint. Gấp chưa?</p><button data-a="Chưa, trừ khi là sự cố khẩn cấp hoặc PO xác nhận.">Lật đáp án</button></div>
@@ -190,7 +234,7 @@ nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
  <img class="st" src="stickers/soc.webp" alt="Techie sốc" style="left:1255px;top:300px;width:300px">
 </section>
 
-<section class="s" data-bg="#ffc931" aria-label="Slide 11">
+<section class="s" data-bg="#ffc931" aria-label="Slide 13">
  <h1 style="font-size:116px;width:980px;margin-top:20px">Sprint tới, mình thử luôn</h1>
  <div style="width:880px;margin-top:44px;display:grid;gap:26px">
   <p style="font-size:38px">Task của BA và Design có ước lượng và deadline trên Jira.</p>
